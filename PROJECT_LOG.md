@@ -36,6 +36,13 @@ The deadlines, statuses, and evidence links should be confirmed or updated at th
 | Assessment 1 allocation | Interaction feature construction; experimental code development and integration; final review and presentation preparation | Shubhi Shrivastava | To be agreed | Not started | To be added |
 
 
+## Meeting Record
+
+| Meeting date | Attendees | Key decisions or outcomes | Tasks confirmed for the next meeting |
+|---|---|---|---|
+| 31 August 2026 |Sri, Akshay, Naaz and Shubhi | Reviewed the Assessment 1 feedback and confirmed that the group will maintain a shared GitHub repository and contribution record. Confirmed SURGE as the main dataset, future Discussion Intensity as the prediction target, and sentiment and interaction information as supporting signals. | Akshay: continue project coordination and begin data preprocessing.<br>Sri: prepare the baseline forecasting workflow.<br>Naaz: begin sentiment feature preparation and continue the literature review.<br>Shubhi: begin reviewing and constructing interaction features.<br>All members: upload relevant code and outputs to GitHub and update the contribution record. |
+| 7 September 2026 | To be updated | To be updated after the meeting | To be updated after the meeting |
+
 
 ## Meeting Record
 
