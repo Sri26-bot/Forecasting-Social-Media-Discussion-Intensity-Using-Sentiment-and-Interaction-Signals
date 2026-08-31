@@ -1,0 +1,339 @@
+{
+  "configuration": "A_DI",
+  "features": [
+    "DI_normalized"
+  ],
+  "seq_len": 14,
+  "pred_len": 7,
+  "included_events": [
+    "california_wildfires_2025",
+    "cessna_collision_2026",
+    "europe_early_heat_dome_2026",
+    "europe_heatwave_wildfire",
+    "indian_plane_crash",
+    "mayon_volcano_activity_2026",
+    "noto_earthquake_japan",
+    "nyc_flash_flooding_2026",
+    "pakistan_floods_2022",
+    "table_rock_fire",
+    "turkey_syria_earthquake",
+    "yongchuan_floods_2026",
+    "assam_election_2026",
+    "australia_federal_election_2025",
+    "colombia_presidential_first_round_2026",
+    "gaza_west_bank_humanitarian_2026",
+    "genius_act_stablecoin_2025",
+    "iran_internet_shutdown_2026",
+    "iran_war_us_israel_2026",
+    "japan_snap_election_2026",
+    "philippines_marcos_duterte_feud",
+    "poland_presidential_election_2025",
+    "strait_of_hormuz_shipping_oil_2026",
+    "tamil_nadu_election_2026",
+    "uk_local_elections_2026",
+    "west_bengal_election_2026",
+    "brigitte_bardot_death_2025",
+    "queen_elizabeth_ii_death",
+    "ai_multimodal_launch",
+    "ai_summit_london_2026",
+    "apple_wwdc_2026",
+    "artemis_moon_mission",
+    "axiom_mission_2022",
+    "axiom_mission_2023",
+    "bitcoin_all_time_high_2025",
+    "computex_2026_ai_hardware",
+    "gemini_2_5_release_2025",
+    "google_gemini_release",
+    "gpt_5_3_codex_release",
+    "gpt_release",
+    "james_webb_space_telescope",
+    "microsoft_build_2026_copilot_ecosystem",
+    "new_glenn_milestone",
+    "nvidia_record_revenue_2026",
+    "stargate_project_2025",
+    "vivatech_2026",
+    "australian_open_2026",
+    "cannes_film_festival_2024",
+    "cannes_film_festival_2026",
+    "fifa_club_world_cup_2025",
+    "fifa_womens_world_cup",
+    "fifa_world_cup_2026_kickoff",
+    "golden_globes_2026",
+    "grammys_2026",
+    "gwyneth_paltrow_trial",
+    "madonna_world_cup_2026",
+    "may_2026_public_figure_memorials",
+    "nba_finals",
+    "nba_finals_2026",
+    "super_bowl_lx_2026",
+    "sxsw_london_2026_cross_culture",
+    "ucl_final_2026_psg_arsenal"
+  ],
+  "test_event_map": {
+    "california_wildfires_2025": {
+      "start": 0,
+      "end": 16
+    },
+    "cessna_collision_2026": {
+      "start": 16,
+      "end": 17
+    },
+    "europe_early_heat_dome_2026": {
+      "start": 17,
+      "end": 18
+    },
+    "europe_heatwave_wildfire": {
+      "start": 18,
+      "end": 22
+    },
+    "indian_plane_crash": {
+      "start": 22,
+      "end": 23
+    },
+    "mayon_volcano_activity_2026": {
+      "start": 23,
+      "end": 24
+    },
+    "noto_earthquake_japan": {
+      "start": 24,
+      "end": 25
+    },
+    "nyc_flash_flooding_2026": {
+      "start": 25,
+      "end": 26
+    },
+    "pakistan_floods_2022": {
+      "start": 26,
+      "end": 29
+    },
+    "table_rock_fire": {
+      "start": 29,
+      "end": 30
+    },
+    "turkey_syria_earthquake": {
+      "start": 30,
+      "end": 34
+    },
+    "yongchuan_floods_2026": {
+      "start": 34,
+      "end": 35
+    },
+    "assam_election_2026": {
+      "start": 35,
+      "end": 36
+    },
+    "australia_federal_election_2025": {
+      "start": 36,
+      "end": 37
+    },
+    "colombia_presidential_first_round_2026": {
+      "start": 37,
+      "end": 38
+    },
+    "gaza_west_bank_humanitarian_2026": {
+      "start": 38,
+      "end": 39
+    },
+    "genius_act_stablecoin_2025": {
+      "start": 39,
+      "end": 40
+    },
+    "iran_internet_shutdown_2026": {
+      "start": 40,
+      "end": 41
+    },
+    "iran_war_us_israel_2026": {
+      "start": 41,
+      "end": 42
+    },
+    "japan_snap_election_2026": {
+      "start": 42,
+      "end": 43
+    },
+    "philippines_marcos_duterte_feud": {
+      "start": 43,
+      "end": 44
+    },
+    "poland_presidential_election_2025": {
+      "start": 44,
+      "end": 45
+    },
+    "strait_of_hormuz_shipping_oil_2026": {
+      "start": 45,
+      "end": 46
+    },
+    "tamil_nadu_election_2026": {
+      "start": 46,
+      "end": 47
+    },
+    "uk_local_elections_2026": {
+      "start": 47,
+      "end": 48
+    },
+    "west_bengal_election_2026": {
+      "start": 48,
+      "end": 49
+    },
+    "brigitte_bardot_death_2025": {
+      "start": 49,
+      "end": 52
+    },
+    "queen_elizabeth_ii_death": {
+      "start": 52,
+      "end": 59
+    },
+    "ai_multimodal_launch": {
+      "start": 59,
+      "end": 116
+    },
+    "ai_summit_london_2026": {
+      "start": 116,
+      "end": 117
+    },
+    "apple_wwdc_2026": {
+      "start": 117,
+      "end": 118
+    },
+    "artemis_moon_mission": {
+      "start": 118,
+      "end": 121
+    },
+    "axiom_mission_2022": {
+      "start": 121,
+      "end": 128
+    },
+    "axiom_mission_2023": {
+      "start": 128,
+      "end": 133
+    },
+    "bitcoin_all_time_high_2025": {
+      "start": 133,
+      "end": 134
+    },
+    "computex_2026_ai_hardware": {
+      "start": 134,
+      "end": 135
+    },
+    "gemini_2_5_release_2025": {
+      "start": 135,
+      "end": 136
+    },
+    "google_gemini_release": {
+      "start": 136,
+      "end": 275
+    },
+    "gpt_5_3_codex_release": {
+      "start": 275,
+      "end": 278
+    },
+    "gpt_release": {
+      "start": 278,
+      "end": 345
+    },
+    "james_webb_space_telescope": {
+      "start": 345,
+      "end": 346
+    },
+    "microsoft_build_2026_copilot_ecosystem": {
+      "start": 346,
+      "end": 347
+    },
+    "new_glenn_milestone": {
+      "start": 347,
+      "end": 356
+    },
+    "nvidia_record_revenue_2026": {
+      "start": 356,
+      "end": 357
+    },
+    "stargate_project_2025": {
+      "start": 357,
+      "end": 358
+    },
+    "vivatech_2026": {
+      "start": 358,
+      "end": 359
+    },
+    "australian_open_2026": {
+      "start": 359,
+      "end": 360
+    },
+    "cannes_film_festival_2024": {
+      "start": 360,
+      "end": 383
+    },
+    "cannes_film_festival_2026": {
+      "start": 383,
+      "end": 384
+    },
+    "fifa_club_world_cup_2025": {
+      "start": 384,
+      "end": 408
+    },
+    "fifa_womens_world_cup": {
+      "start": 408,
+      "end": 435
+    },
+    "fifa_world_cup_2026_kickoff": {
+      "start": 435,
+      "end": 436
+    },
+    "golden_globes_2026": {
+      "start": 436,
+      "end": 441
+    },
+    "grammys_2026": {
+      "start": 441,
+      "end": 458
+    },
+    "gwyneth_paltrow_trial": {
+      "start": 458,
+      "end": 459
+    },
+    "madonna_world_cup_2026": {
+      "start": 459,
+      "end": 460
+    },
+    "may_2026_public_figure_memorials": {
+      "start": 460,
+      "end": 461
+    },
+    "nba_finals": {
+      "start": 461,
+      "end": 506
+    },
+    "nba_finals_2026": {
+      "start": 506,
+      "end": 507
+    },
+    "super_bowl_lx_2026": {
+      "start": 507,
+      "end": 508
+    },
+    "sxsw_london_2026_cross_culture": {
+      "start": 508,
+      "end": 509
+    },
+    "ucl_final_2026_psg_arsenal": {
+      "start": 509,
+      "end": 510
+    }
+  },
+  "shapes": {
+    "train": [
+      1634,
+      21,
+      1
+    ],
+    "validation": [
+      184,
+      21,
+      1
+    ],
+    "test": [
+      510,
+      21,
+      1
+    ]
+  }
+}
