@@ -35,25 +35,11 @@ The deadlines, statuses, and evidence links should be confirmed or updated at th
 | Assessment 1 allocation | Sentiment feature preparation; configuration-based experiments; report writing; continued literature review; methodology refinement | Naaz Rashid Shaikh | To be agreed | Not started | To be added |
 | Assessment 1 allocation | Interaction feature construction; experimental code development and integration; final review and presentation preparation | Shubhi Shrivastava | To be agreed | Not started | To be added |
 
-## New task entries
 
-Add new responsibilities below as they are agreed. Do not delete or silently overwrite an earlier entry. If a deadline, responsibility, or outcome changes, add an explanatory update.
 
-| Date agreed | Task or responsibility | Responsible member(s) | Agreed deadline | Current status or outcome | Evidence or completed-work link |
-|---|---|---|---|---|---|
-| YYYY-MM-DD | Add task | Member name(s) | YYYY-MM-DD | Not started | To be added |
+## Meeting Record
 
-## Meeting record
-
-| Meeting date | Attendees and apologies | Key decisions or outcomes | Tasks confirmed for next meeting |
+| Meeting date | Attendees/apologies | Key outcomes | Tasks agreed |
 |---|---|---|---|
-| YYYY-MM-DD | Add names | Add a concise factual summary | Add tasks or link to the relevant rows above |
+| YYYY-MM-DD | Add names | Brief factual summary | Tasks allocated before the next meeting |
 
-## Updating this record
-
-1. Update the log after each group meeting.
-2. Record agreed responsibilities and realistic deadlines.
-3. Each member should confirm that their assigned responsibilities are accurate.
-4. Add a commit, pull request, notebook, report section, output, or shared-document link when work is completed.
-5. Explain changed deadlines or responsibilities without deleting the earlier record.
-6. Keep meeting notes factual and objective.
