@@ -24,17 +24,15 @@ The historical contribution summary below is carried forward from the **Individu
 | Naaz Rashid Shaikh | Literature review; sourcing reference papers; report structuring. |
 | Shubhi Shrivastava | Dataset review; reference checking; initiation report preparation. |
 
-## Responsibilities carried forward from Assessment 1
-
-The deadlines, statuses, and evidence links should be confirmed or updated at the next group meeting.
+## Current Task Record
 
 | Date agreed | Task or responsibility | Responsible member(s) | Agreed deadline | Current status or outcome | Evidence or completed-work link |
 |---|---|---|---|---|---|
-| Assessment 1 allocation | Continued project coordination and stewardship; data preprocessing; model evaluation and result interpretation; support for forecasting model implementation | Akshay Kumar Ramesh Kumar | To be agreed | Not started | To be added |
-| Assessment 1 allocation | Baseline forecasting; forecasting model implementation; statistical analysis and validation; support for model evaluation | Sri Manju Baargavi Rangaraj Ganesh | To be agreed | Not started | To be added |
-| Assessment 1 allocation | Sentiment feature preparation; configuration-based experiments; report writing; continued literature review; methodology refinement | Naaz Rashid Shaikh | To be agreed | Not started | To be added |
-| Assessment 1 allocation | Interaction feature construction; experimental code development and integration; final review and presentation preparation | Shubhi Shrivastava | To be agreed | Not started | To be added |
-
+| 31 August 2026 | Create the shared GitHub repository and establish the project contribution record | Sri Manju Baargavi Rangaraj Ganesh | 31 August 2026 | Completed | [GitHub repository](https://github.com/Sri26-bot/COMP8851-Major-Project) |
+| 31 August 2026 | Begin preparing and preprocessing the SURGE data and document the preprocessing steps | Akshay Kumar Ramesh Kumar | 7 September 2026 | Not started | To be added |
+| 31 August 2026 | Prepare the initial baseline forecasting workflow and identify the required processed-data columns | Sri Manju Baargavi Rangaraj Ganesh | 7 September 2026 | Not started | To be added |
+| 31 August 2026 | Begin preparing sentiment features and continue reviewing literature relevant to sentiment-based forecasting | Naaz Rashid Shaikh | 7 September 2026 | Not started | To be added |
+| 31 August 2026 | Review the SURGE reply/repost information and begin identifying suitable interaction features | Shubhi Shrivastava | 7 September 2026 | Not started | To be added |
 
 ## Meeting Record
 
