@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SURGE raw data
+data/events/
+
+# Downloaded archive files
+*.zip
