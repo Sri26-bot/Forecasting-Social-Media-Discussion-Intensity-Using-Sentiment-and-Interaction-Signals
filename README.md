@@ -220,4 +220,4 @@ Task allocation, meeting outcomes, deadlines, and completed-work evidence are ma
 
 ## Reference
 
-Chen Su, Pengsen Cheng, Yuanhe Tian, and Yan Song. *SURGE: An Event-Centric Social Media Sentiment Time Series Ben
+Chen Su, Pengsen Cheng, Yuanhe Tian, and Yan Song. *SURGE: An Event-Centric Social Media Sentiment Time Series Benchmark with Interaction Structure*. arXiv:2605.21198, 2026.
