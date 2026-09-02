@@ -222,3 +222,5 @@ data/events/
 
 # Downloaded archive files
 *.zip
+
+forecasting_model/outputs/
