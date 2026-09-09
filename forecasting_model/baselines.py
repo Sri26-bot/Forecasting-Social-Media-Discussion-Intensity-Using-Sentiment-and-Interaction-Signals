@@ -119,9 +119,9 @@ def last_value_forecast(inputs):
 
 
 def moving_average_forecast(inputs):
-    """Repeat the mean of the 14 observed DI values for seven days."""
+    """Repeat the mean of the trailing 7 observed DI values for seven days."""
 
-    means = inputs.mean(
+    means = inputs[:, -7:].mean(
         axis=1,
         keepdims=True,
     )
@@ -183,7 +183,7 @@ def main():
 
     methods = {
         "Last Value": last_value_forecast,
-        "14-day Moving Average":
+        "7-day Moving Average":
             moving_average_forecast,
     }
 

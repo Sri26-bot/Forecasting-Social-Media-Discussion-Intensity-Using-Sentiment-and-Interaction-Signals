@@ -54,9 +54,9 @@ def last_value_baseline(X):
 
 
 def moving_average_baseline(X):
-    """Repeat the mean of the 14 historical DI values for seven days."""
+    """Repeat the mean of the trailing 7 historical DI values for seven days."""
 
-    historical_mean = X.mean(axis=1, keepdims=True)
+    historical_mean = X[:, -7:].mean(axis=1, keepdims=True)
 
     return np.repeat(
         historical_mean,
