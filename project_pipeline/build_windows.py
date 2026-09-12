@@ -295,6 +295,25 @@ def main():
             test_windows,
         )
 
+        # Save explicit model inputs and DI-only targets
+        for split_name, windows in [
+            ("train", train_windows),
+            ("val", val_windows),
+            ("test", test_windows),
+        ]:
+            X = windows[:, :SEQ_LEN, :]
+            y = windows[:, SEQ_LEN:, 0]
+
+            np.save(
+                config_dir / f"X_{split_name}.npy",
+                X,
+            )
+
+            np.save(
+                config_dir / f"y_{split_name}.npy",
+                y,
+            )
+
         metadata = {
             "configuration":
                 config_name,

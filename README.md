@@ -6,9 +6,9 @@ COMP8851 Major Project investigating whether historical sentiment and social-int
 
 Social-media discussion around real-world events can rise and fall rapidly as public attention changes and users react to, share, and interact with event-related content. Historical discussion volume provides an important forecasting signal, but sentiment and interaction behaviour may contain additional temporal information.
 
-This project uses the **SURGE** benchmark, which organises event-driven social-media discussions into calendar-aligned time series and provides Discussion Intensity, Sentiment Polarity, and reply/repost interaction information at 1-day, 12-hour, and 6-hour resolutions.
+This project uses the current expanded **SURGE** release, which organises event-driven social-media discussions into calendar-aligned time series and provides Discussion Intensity, Sentiment Polarity, and interaction structure at 1-day, 12-hour, and 6-hour resolutions.
 
-The initial study focuses on the **1-day resolution** and uses future **Discussion Intensity**—the number of posts observed within a time interval—as the prediction target.
+The core study uses the **1-day (1D) granularity** and includes the 62 events that have the required daily Discussion Intensity, daily sentiment, and interaction-edge artifacts. **Discussion Intensity (DI) is the number of posts in a daily time bin.** The prediction target is DI over the next seven daily bins.
 
 ## Research Gap
 
@@ -29,22 +29,23 @@ The project uses a controlled ablation-style comparison with four input configur
 |---|---|---|
 | A | Discussion Intensity | Primary reference configuration |
 | B | Discussion Intensity + Sentiment Polarity | Estimate the incremental value of sentiment |
-| C | Discussion Intensity + interaction-derived features | Estimate the incremental value of interaction information |
-| D | Discussion Intensity + Sentiment Polarity + interaction-derived features | Test whether combining both supporting signals provides additional value |
+| C | Discussion Intensity + interaction-edge-to-post ratio | Estimate the incremental value of interaction information |
+| D | Discussion Intensity + Sentiment Polarity + interaction-edge-to-post ratio | Test whether combining both supporting signals provides additional value |
 
-The same forecasting model, look-back window, forecast horizon, data split, and evaluation procedure will be maintained across Configurations A–D.
+The same fixed PatchTSMixer backbone, 14-day lookback, 7-day forecast horizon, chronological split, seeds, and evaluation procedure are maintained across Configurations A–D.
 
 ## Dataset and Forecasting Setup
 
-- **Dataset:** SURGE
-- **Primary resolution:** 1 day
-- **Prediction target:** Future Discussion Intensity
+- **Dataset:** Current expanded SURGE release
+- **Included events:** 62 matched events
+- **Core granularity:** 1 day
+- **Prediction target:** DI, defined as the number of posts in each future daily time bin
 - **Historical look-back:** 14 daily bins
 - **Forecast horizon:** 7 days
 - **Temporal split:** 70% training, 10% validation, and 20% testing
 - **Evaluation metrics:** Mean Absolute Error (MAE) and Mean Squared Error (MSE)
 
-Data is processed chronologically to preserve temporal order and reduce the risk of information leakage. Finer 12-hour and 6-hour resolutions may be considered later as optional extensions.
+Data is processed chronologically. The core experiment is locked to the 1D granularity; 12-hour and 6-hour variants are not part of the current experiment.
 
 ## Current Preprocessing Pipeline
 
@@ -52,15 +53,15 @@ The current implementation:
 
 1. Reads daily Discussion Intensity from `comment_count.csv`.
 2. Reads daily Sentiment Polarity from `sentiment_polarity.csv`.
-3. Counts reply/repost edges by day from `edges.jsonl`.
-4. Constructs an interaction ratio using daily edge count divided by Discussion Intensity.
+3. Counts all interaction edge types by source day from `edges.jsonl`.
+4. Constructs the interaction-edge-to-post ratio as daily interaction-edge count divided by DI when DI is positive.
 5. Aligns Discussion Intensity, sentiment, and interaction information by event and day.
 6. Normalises the modelling features using training-period statistics only.
 7. Handles missing normalised values within the chronological data splits.
 8. Generates 14-day historical inputs and 7-day forecasting targets.
 9. Produces train, validation, and test arrays for Configurations A–D.
 
-The interaction ratio is the initial engineered interaction feature. Additional interaction features may be retained later if they are available across events, clearly interpretable, consistently constructed, and do not use future information.
+The interaction-edge-to-post ratio is the single interaction feature used in Configurations C and D. No additional interaction feature is part of the current controlled comparison.
 
 ## Repository Structure
 
@@ -69,10 +70,27 @@ COMP8851-Major-Project/
 |-- README.md
 |-- PROJECT_LOG.md
 |-- requirements.txt
+|-- requirements_reproducible.txt
 |-- .gitignore
+|-- baseline_models/
+|   |-- run_baselines.py
+|   `-- outputs/
+|-- forecasting_model/
+|   |-- config.py
+|   |-- data.py
+|   |-- model.py
+|   |-- train.py
+|   |-- evaluate_causal_sensitivity.py
+|   `-- evaluate_results.py
+|-- results/
+|   |-- patchtsmixer_seed_metrics.csv
+|   |-- patchtsmixer_summary_metrics.csv
+|   `-- final_evaluation/
 `-- project_pipeline/
     |-- build_1d_dataset.py
     |-- build_windows.py
+    |-- build_1d_dataset_causal.py
+    |-- build_windows_causal.py
     `-- output/
         |-- surge_1d_processed.csv
         |-- event_summary.csv
@@ -112,9 +130,11 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+`requirements_reproducible.txt` records the exact package versions used for the completed experiments.
+
 ## Raw Data Requirements
 
-The raw SURGE data is not redistributed in this repository. To reproduce the complete preprocessing stage, place the required files under `data/events/`:
+The raw SURGE data is not redistributed in this repository. The primary preprocessing script expects the required files under `data/events/`:
 
 ```text
 data/events/
@@ -126,11 +146,11 @@ data/events/
     `-- edges.jsonl
 ```
 
-The `data/events/` directory is excluded from Git through `.gitignore`.
+The `data/events/` directory is excluded from Git through `.gitignore`. The causal preprocessing script additionally accepts `--data-dir` or the `SURGE_DATA_DIR` environment variable and can discover a sibling `SURGE-official` checkout.
 
 ## Running the Pipeline
 
-Run all commands from the repository root.
+Commands below may be run from the repository root. The causal scripts resolve their default paths relative to the repository and also expose configurable path arguments.
 
 ### 1. Build the processed 1-day dataset
 
@@ -157,11 +177,45 @@ This creates train, validation, and test arrays for Configurations A–D under:
 project_pipeline/output/windows/
 ```
 
-If the raw SURGE files are unavailable, the supplied processed CSV can be used to run the second stage directly.
+It creates both complete 21-step windows and explicit `X_<split>.npy`/`y_<split>.npy` arrays. If the raw SURGE files are unavailable, the supplied processed CSV can be used to run this second stage directly.
+
+### 3. Run the canonical baselines
+
+```bash
+python baseline_models/run_baselines.py
+```
+
+The canonical baselines are **Last Value** and **trailing-7 Moving Average**. Their canonical implementation is `baseline_models/run_baselines.py`, with metrics and predictions written to `baseline_models/outputs/`. `forecasting_model/baselines.py` and `results/baseline_metrics.csv` retain supplementary train/RMSE/Gemini-excluded analysis and are not the baseline source of truth.
+
+### 4. Train the fixed PatchTSMixer backbone
+
+```bash
+python -m forecasting_model.train --configuration all --run-name main_experiment
+```
+
+PatchTSMixer is the fixed main forecasting backbone for every A/B/C/D configuration. Model selection and hyperparameters must not be changed using test-set performance.
+
+### 5. Run the supplementary causal sensitivity
+
+```bash
+python project_pipeline/build_1d_dataset_causal.py
+python project_pipeline/build_windows_causal.py
+python forecasting_model/evaluate_causal_sensitivity.py
+```
+
+This sensitivity uses forward-only causal imputation for historical inputs, retains the locked original DI targets, and evaluates the existing trained PatchTSMixer checkpoints. It is a supplementary robustness analysis, **not model retraining** and not a replacement for the primary SURGE-compatible results.
+
+### 6. Build final evaluation tables
+
+```bash
+python forecasting_model/evaluate_results.py
+```
+
+Final pooled, horizon, event-level, category-level, bootstrap, Gemini-excluded, baseline, and causal-sensitivity tables are written under `results/final_evaluation/`.
 
 ## Using the Forecasting Arrays
 
-Each `.npy` file contains a complete 21-day window: 14 historical days followed by the 7-day forecast period.
+Each legacy window `.npy` file contains a complete 21-day window: 14 historical days followed by the 7-day forecast period. The explicit `X_*.npy` and `y_*.npy` artifacts should be preferred for modelling because they mechanically separate historical inputs from DI-only targets.
 
 ```python
 import numpy as np
@@ -179,7 +233,7 @@ print("Target shape:", y.shape)
 
 The first channel is always normalised Discussion Intensity. The forecasting target is therefore selected from channel `0`. Future sentiment or interaction values must not be included in the model input.
 
-## Initial Generated Output
+## Generated Dataset Summary
 
 The current preprocessing output contains:
 
@@ -191,18 +245,17 @@ The current preprocessing output contains:
 
 All four configurations contain the same samples and differ only in their available input features.
 
-## Baseline and Model Plan
+## Baseline, Model, and Evaluation Status
 
-Initial reference forecasts will include:
+- Canonical baselines: Last Value and trailing-7 Moving Average.
+- Canonical baseline script: `baseline_models/run_baselines.py`.
+- Fixed main forecasting backbone: PatchTSMixer.
+- Main experiment: five seeds for each A/B/C/D configuration.
+- Primary metrics: MAE and MSE on the locked chronological splits.
+- Final evaluation outputs: `results/final_evaluation/`.
+- Supplementary analyses: event/category aggregation, paired event bootstrap intervals, Gemini-excluded sensitivity, and causal-input sensitivity without retraining.
 
-- Last Value
-- Moving Average
-
-After establishing baseline performance, a simple trainable forecasting model will be selected using validation performance, suitability for multivariate inputs, computational feasibility, and consistency with the controlled comparison. The selected model will be applied consistently across Configurations A–D.
-
-## Evaluation Plan
-
-The primary analysis will compare MAE and MSE across Configurations A–D:
+The primary A/B/C/D interpretation is:
 
 - **B versus A:** Does sentiment reduce forecasting error?
 - **C versus A:** Does interaction information reduce forecasting error?
