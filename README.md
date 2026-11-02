@@ -130,7 +130,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-`requirements_reproducible.txt` records the exact package versions used for the completed experiments.
+`requirements_reproducible.txt` records the exact package versions used for the completed experiments. For closer environment matching, use `pip install -r requirements_reproducible.txt` in a fresh virtual environment. Exact-version dependencies improve repeatability but do not by themselves guarantee identical results across hardware or operating systems.
 
 ## Raw Data Requirements
 
@@ -211,7 +211,7 @@ This sensitivity uses forward-only causal imputation for historical inputs, reta
 python forecasting_model/evaluate_results.py
 ```
 
-Final pooled, horizon, event-level, category-level, bootstrap, Gemini-excluded, baseline, and causal-sensitivity tables are written under `results/final_evaluation/`.
+Final pooled, horizon, event-level, category-level, bootstrap, Gemini-excluded, baseline, and causal-sensitivity tables are written under `results/final_evaluation/`. The evaluation reads the saved predictions from `forecasting_model/outputs/main_experiment/` and the causal-sensitivity outputs from `forecasting_model/outputs/causal_sensitivity/`; generate those first using the preceding commands.
 
 ## Using the Forecasting Arrays
 
@@ -261,6 +261,34 @@ The primary A/B/C/D interpretation is:
 - **C versus A:** Does interaction information reduce forecasting error?
 - **B versus C:** Which supporting signal produces the larger improvement?
 - **D versus A, B, and C:** Does combining sentiment and interaction information provide additional benefit?
+
+## Key Findings (Completed SURGE Evaluation)
+
+All MAE and MSE results below are computed on **event-specific training-normalised DI**, not raw post counts. PatchTSMixer values are mean test metrics across five seeds (42–46).
+
+| Method / configuration | Test MAE | Test MSE |
+|---|---:|---:|
+| Last Value baseline | **0.930488** | 195.501541 |
+| Trailing-7 Moving Average baseline | 0.945438 | 194.465683 |
+| PatchTSMixer A: DI only | 0.983574 | 193.895447 |
+| PatchTSMixer B: DI + sentiment | 0.982858 | 193.888162 |
+| PatchTSMixer C: DI + interaction ratio | 0.986455 | 193.875235 |
+| PatchTSMixer D: all three features | 0.988332 | **193.829028** |
+
+- **Pooled test results:** Last Value has the lowest MAE overall, while PatchTSMixer D has the lowest MSE. PatchTSMixer B has the lowest MAE among the PatchTSMixer variants. Differences between A/B/C/D are small and metric-dependent, so pooled results do not demonstrate a consistent benefit from extra historical signals.
+- **Equally weighted event-level analysis:** Paired event bootstrap comparisons indicate lower average event-level MAE for B versus A (A–B = 0.007998; 95% interval [0.003750, 0.013153]) and C versus A (A–C = 0.007255; 95% interval [0.002641, 0.012481]). The B–C interval includes zero, so neither supporting signal is clearly superior. These event-weighted results answer a different aggregation question from pooled test MAE.
+- **Extreme-event sensitivity:** The `gemini_2_5_release_2025` event strongly influences pooled MSE. It remains in the official evaluation; Gemini-excluded results are diagnostic only.
+- **Imputation sensitivity:** Evaluating existing checkpoints with forward-only historical inputs produced small MAE changes, but this is not a full causal retraining experiment and does not rule out all temporal leakage.
+
+Detailed summaries are in [`results/final_evaluation/`](results/final_evaluation/).
+
+## Reproducibility and Generated Artifacts
+
+The repository includes evaluation summary CSVs, but **raw SURGE files and trained-model outputs are not included** in this archive. In particular, `.gitignore` excludes `data/events/` and `forecasting_model/outputs/`, including predictions and checkpoints under `forecasting_model/outputs/main_experiment/`.
+
+To regenerate evaluation outputs, obtain the compatible SURGE raw data, run the preprocessing and window-generation commands above, run the baselines, train PatchTSMixer using the documented `main_experiment` command, and then run causal sensitivity and final evaluation. The final evaluation script requires the saved prediction artifacts; the causal sensitivity script additionally uses trained checkpoints. Therefore, **running only `evaluate_results.py` from a fresh clone is not sufficient**.
+
+The committed summary tables allow inspection of the reported results without retraining. An independent clean-environment rerun of the full workflow has not been verified here.
 
 ## Team
 
