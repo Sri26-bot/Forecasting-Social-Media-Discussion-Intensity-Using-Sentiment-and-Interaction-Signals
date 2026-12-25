@@ -1,6 +1,6 @@
 # Forecasting Social Media Discussion Intensity Using Sentiment and Interaction Signals
 
-COMP8851 Major Project investigating whether historical sentiment and social-interaction information improve forecasts of future social-media Discussion Intensity beyond using historical Discussion Intensity alone.
+This Major Project investigates whether historical sentiment and social-interaction information improve forecasts of future social-media Discussion Intensity beyond using historical Discussion Intensity alone.
 
 ## Project Overview
 
